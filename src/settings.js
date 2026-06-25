@@ -1,5 +1,5 @@
 window._CCSettings = {
-    platform: "web-mobile",
+    platform: "wechatgame",
     groupList: ["default", "bg", "ui", "wall", "fruit", "line", "downwall", ""],
     collisionMatrix: [
         [false, null, null, false],

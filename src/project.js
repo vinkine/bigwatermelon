@@ -987,9 +987,9 @@ window.__require = function e(t, n, o) {
                         scale: .9
                     }).union().repeatForever().start()
                 }, t.prototype.update = function(e) {}, t.prototype.adsButtonFunc2 = function() {
-                    window.location.href = "https://activity.doumobfour.club/horse?appkey=8fa2be346ab599d74b7b35732652ab4d&adSpaceKey=189da8b9d29788c1cf058587fa2f7b9c&1=1"
+                    console.log("adsButtonFunc2 - TT platform")
                 }, t.prototype.bannerButtonFunc = function() {
-                    window.location.href = "https://interaction.clotfun.online/horse?appkey=8fa2be346ab599d74b7b35732652ab4d&adSpaceKey=1baa3dd0d2eeb6e18a5f7a6d6e410e1a&from=H5&1=1"
+                    console.log("bannerButtonFunc - TT platform")
                 }, t.prototype.ShowFailedUi = function(e, t) {
                     var n = this;
                     this.scheduleOnce(function() {
@@ -1445,11 +1445,6 @@ window.__require = function e(t, n, o) {
                         n = a.Bros;
                     a.caS;
                     cc.director.loadScene(t, null, function() {
-                        if (n) {
-                            "";
-                            var e = document.getElementById("GameDiv");
-                            e && (e.style.backgroundImage = "")
-                        }
                         cc.loader.onProgress = null, console.log("Success to load scene: " + t)
                     })
                 }
@@ -2034,17 +2029,7 @@ window.__require = function e(t, n, o) {
                     this.gameNameText = c.game_name, this.gameInfoText = c.game_info, this.txtStartText = c.txtStart, this.txtMoreText = c.txtMore, this.txtAgainText = c.txtAgain, this.gameEndLText = c.gameEndL, this.gameEndL1Text = c.gameEndL1, this.bgLayRgb = c.bgRgb, this.gameEndName1 = c.gameT2, this.gameEndName2 = c.gameT3, this.gameEndUrl1 = c.gameUrl1, this.gameEndUrl2 = c.gameUrl2, this.langugeType = this.curType
                 },
                 getHttpGameId: function() {
-                    var e = window.location.href,
-                        t = e.substring(0, e.lastIndexOf("//") + 2),
-                        n = window.location.host,
-                        o = t + n + "/Service/Share/index";
-                    this.gameAllHttp = o, cc.log("gameAll", this.gameAllHttp), this.subScoreHttp = t + n + "/Service/Score/index", this.gamePvHttp = t + n + "/Service/GamePv/index";
-                    var c = document.URL,
-                        a = 0,
-                        i = c.substring(c.lastIndexOf("/game/") + 1, c.length).split("/");
-                    i.length >= 2 && (a = i[1]), this.gameHttpId = a, cc.log("gameId", a);
-                    e.substring(e.lastIndexOf("//") + 4, e.lastIndexOf("com") + 3);
-                    // this.moreGameUrl = "http://m.wesane.com/"
+                    this.gameAllHttp = "", this.subScoreHttp = "", this.gamePvHttp = "", this.gameHttpId = "0", cc.log("gameId", 0)
                 },
                 gameOverShowText: function(e, t) {
                     // this.ajaxLoad("http://www.wesane.com/admin.php/Gamescore/saveGamescore", "gameScore=" + e + "&gameId=" + this.gameHttpId + "&gameType=" + t, this.scoreResult)
@@ -2777,14 +2762,7 @@ window.__require = function e(t, n, o) {
             },
             loadJson: function(e, t) {},
             writeJson: function(e, t) {
-                if (cc.sys.isBrowser) {
-                    console.log("\u6d4f\u89c8\u5668");
-                    var n = new Blob([e], {
-                            type: "application/json"
-                        }),
-                        o = document.createElement("a");
-                    o.download = t, o.innerHTML = "Download File", null != window.webkitURL ? o.href = window.webkitURL.createObjectURL(n) : (o.href = window.URL.createObjectURL(n), o.onclick = destroyClickedElement, o.style.display = "none", document.body.appendChild(o)), o.click()
-                }
+                console.log("writeJson - TT platform not supported")
             },
             addNoArr: function(e, t) {
                 return e.indexOf(t) < 0 && (e.push(t), !0)
@@ -3478,7 +3456,7 @@ console.log('12')
                 var e = null;
                 e = 1 == a.langugeType ? this.getContentByScore(c.gameScore, a.gameNameText) : this.getContentByScore2(c.gameScore, a.gameNameText), console.log("nihao", a.endHttpShowInfo), null != a.endHttpShowInfo && "" != a.endHttpShowInfo && (cc.log("gototo"), e = a.endHttpShowInfo), this.overInfoT.string = e;
                 var t = this.overInfoT.node.height;
-                if (this.overInfoT.node.height = Math.ceil(e.length * this.overInfoT.fontSize / this.overInfoT.node.width) * t, document.title = e, console.log("gameOver txtMoreText", a.txtMoreText), this.midGameText.string = a.txtMoreText, this.leftBtnText.string = a.txtAgainText, this.tempArr = this.gameFocus(), null != a.ranLinkUrl()) {
+                if (this.overInfoT.node.height = Math.ceil(e.length * this.overInfoT.fontSize / this.overInfoT.node.width) * t, console.log("gameOver txtMoreText", a.txtMoreText), this.midGameText.string = a.txtMoreText, this.leftBtnText.string = a.txtAgainText, this.tempArr = this.gameFocus(), null != a.ranLinkUrl()) {
                     var n = a.ranLinkUrl(),
                         o = a.ranLinkData.gameList[n].gameName;
                     this.rigthBtnGameName = o, this.rightBtnGameUrl = a.ranLinkData.gameList[n].gameUrl
@@ -3494,12 +3472,11 @@ console.log('12')
             addClickBtns: function() {
                 var e = this;
                 e.moreBtn.node.on(cc.Node.EventType.TOUCH_START, function(e) {}), e.moreBtn.node.on(cc.Node.EventType.TOUCH_END, function(e) {
-                    console.log("MoreGame"), window.location.href = a.moreGameUrl
+                    console.log("MoreGame - TT platform")
                 }), e.leftBtn.node.on(cc.Node.EventType.TOUCH_START, function(e) {}), e.leftBtn.node.on(cc.Node.EventType.TOUCH_END, function(e) {
                     c.GAME_OVER_BOOL = !0, c.gameScore = 0, o.loadingScene("MainGameScene")
                 }), e.rightBtn.node.on(cc.Node.EventType.TOUCH_START, function(e) {}), e.rightBtn.node.on(cc.Node.EventType.TOUCH_END, function(t) {
-                    var n = null;
-                    n = null != e.rightBtnGameUrl && "" != e.rightBtnGameUrl ? e.rightBtnGameUrl : e.tempArr[1], window.location.href = n
+                    console.log("RightBtn - TT platform")
                 })
             },
             getContentByScore: function(e, t) {
@@ -3609,7 +3586,7 @@ console.log('12')
                                 var i = Math.abs(a.x - e.gameWidth / 2 - e._imageArr[0].x),
                                     r = Math.abs(a.y - e.gameHeight / 2 - e._imageArr[0].y);
                                 i <= 30 && r <= 30 && (c.noTouchBool = !1, null != o.recGameUrl && "" != o.recGameUrl && (e._imageArr[0].runAction(cc.sequence(cc.scaleTo(.1, .8), cc.scaleTo(.1, 1), cc.callFunc(function() {
-                                    window.location.href = o.recGameUrl
+                                    console.log("recGameUrl click - TT platform")
                                 }))), e._imageArr[1].runAction(cc.sequence(cc.scaleTo(.1, .8), cc.scaleTo(.1, 1)))), console.log("touchLinkHttp"))
                             }
                             return !0
@@ -3690,7 +3667,6 @@ console.log('12')
                         r.default.Despawn("shell", e)
                     }))), e.runAction(cc.repeatForever(cc.rotateBy(3, 1080)))
                 }, t.prototype.onCollisionEnter = function(e, t) {
-                    alert("123")
                     "shell" == e.node.group && 2 == e.node.getComponent("shellData").shellLife ? e.node.getComponent("shellData").shellLife -= 1 : "shell" == e.node.group && 1 == e.node.getComponent("shellData").shellLife && (u.default.Instance.Play(2, !1, 1), t.node.active = !1, s.default.Instance.cannonNodeArr[this.cannonNumber] = 0, this.createCannonSui(t.node), e.node.stopAllActions(), i.default.score += 10, l.default.Instance.SetScoreTween(i.default.score), r.default.Despawn("shell", e.node), r.default.Despawn("peaCannon", t.node))
                 }, t.prototype.onCollisionStay = function(e, t) {}, t.prototype.onCollisionExit = function(e, t) {}, t.prototype.createCannonSui = function(e) {
                     var t = cc.instantiate(this.peaSuiPre);
